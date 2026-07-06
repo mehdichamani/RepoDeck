@@ -1,0 +1,616 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="dark">
+  <meta name="theme-color" content="#070b10">
+  <title>مهدی چمنی — هاب دیجیتال شخصی</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: { sans: ['Vazirmatn', 'sans-serif'] },
+        }
+      }
+    }
+  </script>
+  <style>
+    :root {
+      color-scheme: dark;
+      background-color: #070b10;
+    }
+
+    html {
+      background-color: #070b10;
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      font-family: 'Vazirmatn', sans-serif;
+      background-color: #070b10;
+      background: linear-gradient(135deg, #070b10 0%, #0c141c 100%);
+      color: #F8FAFC;
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    .description-text {
+      font-size: 0.95rem;
+      line-height: 1.9;
+      color: #D7E1EA;
+      font-weight: 400;
+    }
+    .description-text-sm {
+      font-size: 0.9rem;
+      line-height: 1.8;
+      color: #C9D4DE;
+      font-weight: 400;
+    }
+
+    .bg-glow {
+      position: fixed;
+      border-radius: 50%;
+      filter: blur(120px);
+      pointer-events: none;
+      z-index: 0;
+    }
+    .bg-glow-1 { width: 600px; height: 600px; top: -200px; right: -100px; background: rgba(16, 185, 129, 0.08); }
+    .bg-glow-2 { width: 500px; height: 500px; bottom: -150px; left: -100px; background: rgba(16, 185, 129, 0.06); }
+    .bg-glow-3 { width: 400px; height: 400px; top: 50%; left: 50%; transform: translate(-50%, -50%); background: rgba(5, 150, 105, 0.04); }
+
+    .glass-panel {
+      background: rgba(16, 24, 32, 0.74);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.45);
+    }
+    .glass-card {
+      background: rgba(255, 255, 255, 0.035);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      transition: all 0.3s ease;
+    }
+    .glass-card:hover {
+      background: rgba(255, 255, 255, 0.05);
+      border-color: rgba(255, 255, 255, 0.15);
+      transform: translateY(-4px);
+      box-shadow: 0 20px 40px -15px rgba(0, 0, 0, 0.5);
+    }
+    .glass-card:hover .card-icon { transform: scale(1.1); }
+    .glass-card:hover .card-arrow { transform: translateX(-4px); opacity: 1; }
+    .glass-card:hover .card-title { color: #10B981; }
+    .glass-card:hover .demo-pill { transform: translateY(-2px); box-shadow: 0 10px 25px -10px rgba(16, 185, 129, 0.45); }
+    .card-icon { transition: all 0.3s ease; }
+    .card-arrow { transition: all 0.3s ease; opacity: 0.5; }
+    .demo-pill {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.4rem;
+      width: 100%;
+      padding: 0.7rem 0.85rem;
+      margin-top: 0.5rem;
+      border-radius: 0.8rem;
+      border: 1px solid rgba(16, 185, 129, 0.25);
+      background: linear-gradient(135deg, rgba(16, 185, 129, 0.16), rgba(5, 150, 105, 0.26));
+      color: #D1FAE5;
+      font-size: 0.8rem;
+      font-weight: 600;
+      transition: all 0.3s ease;
+      box-shadow: 0 8px 20px -12px rgba(16, 185, 129, 0.5);
+    }
+    .demo-pill:hover {
+      background: linear-gradient(135deg, rgba(16, 185, 129, 0.25), rgba(5, 150, 105, 0.34));
+      border-color: rgba(16, 185, 129, 0.35);
+      color: #F0FDF4;
+    }
+
+    .gradient-text {
+      background: linear-gradient(to right, #FFFFFF, #FFFFFF, #6B7280);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+    .gradient-text-green {
+      background: linear-gradient(135deg, #10B981, #34D399, #6EE7B7);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    @keyframes slideInUp {
+      from { transform: translateY(20px); opacity: 0; }
+      to { transform: translateY(0); opacity: 1; }
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+    @keyframes pulse-slow {
+      0%, 100% { opacity: 0.4; }
+      50% { opacity: 0.8; }
+    }
+    .animate-slide-in { animation: slideInUp 0.6s ease-out forwards; opacity: 0; }
+    .animate-fade-in { animation: fadeIn 0.8s ease-out forwards; opacity: 0; }
+    .clock-dot { animation: pulse-slow 2s cubic-bezier(0.4, 0, 0.6, 1) infinite; }
+
+    .nav-link {
+      padding: 0.5rem 1rem;
+      border-radius: 0.5rem;
+      transition: all 0.3s ease;
+      color: #9CA3AF;
+      font-size: 0.875rem;
+    }
+    .nav-link:hover { background: rgba(255, 255, 255, 0.05); color: #FFFFFF; }
+    .nav-link.active { color: #10B981; background: rgba(16, 185, 129, 0.1); }
+
+    .lang-card {
+      background: rgba(255, 255, 255, 0.02);
+      border: 1px solid rgba(255, 255, 255, 0.06);
+      border-radius: 1rem;
+      padding: 1.5rem;
+      text-align: center;
+      transition: all 0.4s ease;
+      position: relative;
+      overflow: hidden;
+    }
+    .lang-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 2px;
+      opacity: 0;
+      transition: opacity 0.3s ease;
+    }
+    .lang-card:hover::before { opacity: 1; }
+    .lang-card:hover {
+      background: rgba(255, 255, 255, 0.04);
+      border-color: rgba(255, 255, 255, 0.12);
+      transform: translateY(-6px);
+    }
+    .lang-card:hover .lang-icon { transform: scale(1.15) rotate(-3deg); }
+    .lang-card:hover .lang-bar-fill { filter: brightness(1.3); }
+    .lang-icon { transition: all 0.4s ease; }
+    .lang-bar {
+      height: 4px;
+      background: rgba(255, 255, 255, 0.06);
+      border-radius: 2px;
+      overflow: hidden;
+      margin-top: 0.75rem;
+    }
+    .lang-bar-fill {
+      height: 100%;
+      border-radius: 2px;
+      transition: all 0.6s ease;
+    }
+
+    .about-skill-item {
+      background: rgba(255, 255, 255, 0.02);
+      border: 1px solid rgba(255, 255, 255, 0.06);
+      border-radius: 1rem;
+      padding: 1.25rem;
+      transition: all 0.3s ease;
+    }
+    .about-skill-item:hover {
+      background: rgba(255, 255, 255, 0.04);
+      border-color: rgba(16, 185, 129, 0.2);
+    }
+    .about-skill-icon {
+      width: 2.5rem;
+      height: 2.5rem;
+      border-radius: 0.75rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .about-vision {
+      background: linear-gradient(135deg, rgba(16, 185, 129, 0.06), rgba(5, 150, 105, 0.03));
+      border: 1px solid rgba(16, 185, 129, 0.15);
+      border-radius: 1rem;
+      padding: 1.5rem;
+    }
+
+    .grid-pattern {
+      background-image:
+        linear-gradient(rgba(255,255,255,0.015) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255,255,255,0.015) 1px, transparent 1px);
+      background-size: 60px 60px;
+    }
+
+    ::-webkit-scrollbar { width: 6px; }
+    ::-webkit-scrollbar-track { background: transparent; }
+    ::-webkit-scrollbar-thumb { background: rgba(255,255,255,0.1); border-radius: 3px; }
+    ::-webkit-scrollbar-thumb:hover { background: rgba(255,255,255,0.2); }
+  </style>
+</head>
+<body class="grid-pattern">
+  <div class="bg-glow bg-glow-1"></div>
+  <div class="bg-glow bg-glow-2"></div>
+  <div class="bg-glow bg-glow-3"></div>
+
+  <nav class="fixed top-0 left-0 right-0 z-50 animate-fade-in" style="animation-delay: 0.1s;">
+    <div class="max-w-7xl mx-auto px-6 pt-4">
+      <div class="glass-panel rounded-2xl px-6 py-3 flex items-center justify-between">
+        <div class="flex items-center gap-3">
+          <div class="w-8 h-8 rounded-lg bg-emerald-500/20 border border-emerald-500/30 flex items-center justify-center">
+            <i data-lucide="terminal" class="w-4 h-4 text-emerald-400"></i>
+          </div>
+          <span class="text-lg font-semibold tracking-tight">mehdi<span class="text-emerald-400">chamani</span></span>
+        </div>
+        <div class="hidden md:flex items-center gap-1">
+          <a href="#hero" class="nav-link active">خانه</a>
+          <a href="#stack" class="nav-link">استک</a>
+          <a href="#projects" class="nav-link">پروژه‌ها</a>
+          <a href="#about" class="nav-link">درباره</a>
+          <a href="#contact" class="nav-link">تماس</a>
+        </div>
+        <div class="flex items-center gap-3">
+          <div class="hidden sm:flex items-center gap-2 text-sm text-slate-300">
+            <span class="clock-dot w-1.5 h-1.5 rounded-full bg-emerald-400 inline-block"></span>
+            <span id="navClock">--:--</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <main class="relative z-10 max-w-7xl mx-auto px-6 pt-28 pb-20">
+    <section id="hero" class="text-center mb-16 animate-slide-in" style="animation-delay: 0.2s;">
+      <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-white/10 bg-white/[0.03] mb-6">
+        <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 clock-dot"></span>
+        <span class="text-sm font-medium text-slate-300 tracking-wide">هاب شخصی</span>
+      </div>
+      <h1 class="text-4xl md:text-5xl lg:text-6xl font-bold tracking-tight leading-[1.1] mb-6">
+        <span class="gradient-text-green">خوش اومدی به</span><br>
+        <span class="gradient-text-green">پاتوق دیجیتال من</span>
+      </h1>
+      <p class="description-text text-lg md:text-xl max-w-2xl mx-auto">
+        اینجا مجموعه‌ای از ابزارها و پروژه‌های متن‌باز منه. از مدیریت سرور و شبکه گرفته تا ابزارهای توسعه و پردازش مدیا.
+      </p>
+    </section>
+
+    <section id="stack" class="mb-20 animate-slide-in" style="animation-delay: 0.3s;">
+      <div class="flex items-center justify-center gap-3 mb-8">
+        <div class="w-1 h-6 rounded-full bg-emerald-500/30"></div>
+        <h2 class="text-lg font-semibold tracking-tight text-gray-300">استک فنی</h2>
+      </div>
+
+      <div class="grid grid-cols-2 md:grid-cols-4 gap-4 max-w-4xl mx-auto">
+        <div class="lang-card" style="--accent: #3572A5;">
+          <div style="position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg, transparent, #3572A5, transparent);"></div>
+          <div class="lang-icon w-14 h-14 rounded-2xl mx-auto mb-3 flex items-center justify-center" style="background: rgba(53,114,165,0.12); border: 1px solid rgba(53,114,165,0.25);">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none">
+              <path d="M12 2C6.48 2 2 4.02 2 6.5v11C2 19.98 6.48 22 12 22s10-2.02 10-4.5v-11C22 4.02 17.52 2 12 2z" stroke="#3572A5" stroke-width="1.5" fill="none"/>
+              <path d="M2 6.5C2 8.98 6.48 11 12 11s10-2.02 10-4.5" stroke="#3572A5" stroke-width="1.5" fill="none"/>
+              <path d="M2 12c0 2.48 4.48 4.5 10 4.5s10-2.02 10-4.5" stroke="#3572A5" stroke-width="1.5" fill="none" opacity="0.5"/>
+              <text x="12" y="17" text-anchor="middle" fill="#3572A5" font-size="5" font-weight="600" font-family="Vazirmatn">Py</text>
+            </svg>
+          </div>
+          <h3 class="text-sm font-semibold mb-0.5">Python</h3>
+          <p class="text-[12px] text-slate-300 mb-1">۴ پروژه</p>
+          <div class="lang-bar">
+            <div class="lang-bar-fill" style="width: 85%; background: linear-gradient(90deg, #3572A5, #4B8BBE);"></div>
+          </div>
+        </div>
+
+        <div class="lang-card" style="--accent: #F7DF1E;">
+          <div style="position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg, transparent, #F7DF1E, transparent);"></div>
+          <div class="lang-icon w-14 h-14 rounded-2xl mx-auto mb-3 flex items-center justify-center" style="background: rgba(247,223,30,0.08); border: 1px solid rgba(247,223,30,0.2);">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none">
+              <rect x="3" y="3" width="18" height="18" rx="3" stroke="#F7DF1E" stroke-width="1.5" fill="none"/>
+              <text x="12" y="16" text-anchor="middle" fill="#F7DF1E" font-size="8" font-weight="700" font-family="monospace">JS</text>
+            </svg>
+          </div>
+          <h3 class="text-sm font-semibold mb-0.5">JavaScript</h3>
+          <p class="text-[12px] text-slate-300 mb-1">۱ پروژه</p>
+          <div class="lang-bar">
+            <div class="lang-bar-fill" style="width: 45%; background: linear-gradient(90deg, #F7DF1E, #F0C800);"></div>
+          </div>
+        </div>
+
+        <div class="lang-card" style="--accent: #777BB4;">
+          <div style="position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg, transparent, #777BB4, transparent);"></div>
+          <div class="lang-icon w-14 h-14 rounded-2xl mx-auto mb-3 flex items-center justify-center" style="background: rgba(119,123,180,0.1); border: 1px solid rgba(119,123,180,0.25);">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none">
+              <ellipse cx="12" cy="13" rx="9" ry="7" stroke="#777BB4" stroke-width="1.5" fill="none"/>
+              <text x="12" y="16" text-anchor="middle" fill="#777BB4" font-size="8" font-weight="700" font-family="monospace">PHP</text>
+            </svg>
+          </div>
+          <h3 class="text-sm font-semibold mb-0.5">PHP</h3>
+          <p class="text-[12px] text-slate-300 mb-1">۱ پروژه</p>
+          <div class="lang-bar">
+            <div class="lang-bar-fill" style="width: 35%; background: linear-gradient(90deg, #777BB4, #9B9FCE);"></div>
+          </div>
+        </div>
+
+        <div class="lang-card" style="--accent: #DEA584;">
+          <div style="position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg, transparent, #DEA584, transparent);"></div>
+          <div class="lang-icon w-14 h-14 rounded-2xl mx-auto mb-3 flex items-center justify-center" style="background: rgba(222,165,132,0.1); border: 1px solid rgba(222,165,132,0.25);">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none">
+              <circle cx="12" cy="12" r="9" stroke="#DEA584" stroke-width="1.5" fill="none"/>
+              <path d="M12 7l2.5 4.5H9.5L12 7z" fill="#DEA584" opacity="0.6"/>
+              <circle cx="12" cy="14" r="2" fill="#DEA584" opacity="0.8"/>
+            </svg>
+          </div>
+          <h3 class="text-sm font-semibold mb-0.5">Rust</h3>
+          <p class="text-[12px] text-slate-300 mb-1">۱ پروژه</p>
+          <div class="lang-bar">
+            <div class="lang-bar-fill" style="width: 30%; background: linear-gradient(90deg, #DEA584, #E8B89A);"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="projects" class="mb-20">
+      <div class="flex items-center justify-between mb-8 animate-slide-in" style="animation-delay: 0.4s;">
+        <div class="flex items-center gap-3">
+          <div class="w-8 h-8 rounded-lg bg-emerald-500/10 border border-emerald-500/20 flex items-center justify-center">
+            <i data-lucide="folder-git-2" class="w-4 h-4 text-emerald-400"></i>
+          </div>
+          <div>
+            <h2 class="text-xl font-semibold tracking-tight">پروژه‌ها</h2>
+            <p class="description-text-sm">مجموعه‌ای از پروژه‌های عمومی من روی GitHub</p>
+          </div>
+        </div>
+        <a href="https://github.com/mehdichamani?tab=repositories" target="_blank" class="hidden sm:inline-flex items-center gap-2 text-sm text-slate-300 hover:text-emerald-400 transition-colors">
+          مشاهده در گیت‌هاب
+          <i data-lucide="external-link" class="w-3.5 h-3.5"></i>
+        </a>
+      </div>
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4" id="projectsGrid"></div>
+    </section>
+
+    <section id="about" class="mb-20 animate-slide-in" style="animation-delay: 0.5s;">
+      <div class="max-w-3xl mx-auto">
+        <div class="text-center mb-10">
+          <div class="w-14 h-14 rounded-2xl bg-emerald-500/10 border border-emerald-500/20 flex items-center justify-center mx-auto mb-5">
+            <i data-lucide="user" class="w-7 h-7 text-emerald-400"></i>
+          </div>
+          <h2 class="text-2xl font-bold tracking-tight mb-4">من کی هستم؟</h2>
+          <p class="description-text max-w-2xl mx-auto">
+            من <span class="text-white font-medium">مهدی چمنی</span> هستم؛ برنامه‌نویس، ادمین شبکه و شیفته دنیای متن‌باز (Open Source).
+          </p>
+          <p class="description-text max-w-2xl mx-auto mt-3">
+            تمرکز اصلی من روی توسعه ابزارهای ساده ولی مؤثر برای تسهیل کارهای روزمره، مدیریت هوشمند سرور و شبکه، و خلق راه‌حل‌های خلاقانه است. همیشه تلاش می‌کنم پیچیده‌ترین چالش‌های زیرساختی و نرم‌افزاری را با ظرافت، دقت و سادگی حل کنم.
+          </p>
+        </div>
+
+        <div class="space-y-3 mb-10">
+          <div class="flex items-center gap-2 mb-4">
+            <span class="text-lg">🚀</span>
+            <h3 class="text-base font-semibold text-gray-200">تخصص‌ها و حوزه‌های فعالیت</h3>
+          </div>
+
+          <div class="about-skill-item">
+            <div class="flex items-start gap-3">
+              <div class="about-skill-icon" style="background: rgba(59, 130, 246, 0.1); border: 1px solid rgba(59, 130, 246, 0.2);">
+                <i data-lucide="code-2" class="w-5 h-5 text-blue-400"></i>
+              </div>
+              <div>
+                <h4 class="text-sm font-semibold text-white mb-1.5">توسعه نرم‌افزار و اتوماسیون</h4>
+                <p class="description-text-sm leading-[1.9]">
+                  تسلط بر فرانت‌اند و بک‌اند (<span class="text-blue-400">React</span> و <span class="text-blue-400">Node.js</span>)، اسکریپت‌نویسی حرفه‌ای با <span class="text-blue-400">PowerShell</span> و <span class="text-blue-400">Fish Shell</span> برای خودکارسازی فرآیندهای تکراری و مدیریت محیط‌های خط فرمان (CLI).
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <div class="about-skill-item">
+            <div class="flex items-start gap-3">
+              <div class="about-skill-icon" style="background: rgba(16, 185, 129, 0.1); border: 1px solid rgba(16, 185, 129, 0.2);">
+                <i data-lucide="network" class="w-5 h-5 text-emerald-400"></i>
+              </div>
+              <div>
+                <h4 class="text-sm font-semibold text-white mb-1.5">مدیریت شبکه و زیرساخت</h4>
+                <p class="description-text-sm leading-[1.9]">
+                  تجربه عملی در مدیریت شبکه‌های سازمانی، پیکربندی مسیریاب‌ها (<span class="text-emerald-400">Mikrotik</span>)، راه‌اندازی شبکه با امنیت بالا و مانیتورینگ هوشمند تجهیزات و دوربین‌های مداربسته (توسعه پروژه‌های اختصاصی مانند <span class="text-emerald-400 font-medium">HikStatus</span>).
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <div class="about-skill-item">
+            <div class="flex items-start gap-3">
+              <div class="about-skill-icon" style="background: rgba(59, 130, 246, 0.1); border: 1px solid rgba(59, 130, 246, 0.2);">
+                <i data-lucide="container" class="w-5 h-5 text-blue-400"></i>
+              </div>
+              <div>
+                <h4 class="text-sm font-semibold text-white mb-1.5">دنیای داکر و خودمیزبانی (Self-Hosting)</h4>
+                <p class="description-text-sm leading-[1.9]">
+                  مسلط به راه‌اندازی و نگهداری سرویس‌های <span class="text-blue-400">داکرایز شده</span>، مدیریت وب‌سرورها و پروژه‌های محبوبی مثل سرویس‌های سلف‌هاست مدیریت رمز عبور و رسانه.
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <div class="about-skill-item">
+            <div class="flex items-start gap-3">
+              <div class="about-skill-icon" style="background: rgba(168, 85, 247, 0.1); border: 1px solid rgba(168, 85, 247, 0.2);">
+                <i data-lucide="sparkles" class="w-5 h-5 text-purple-400"></i>
+              </div>
+              <div>
+                <h4 class="text-sm font-semibold text-white mb-1.5">ابزارهای نوین توسعه</h4>
+                <p class="description-text-sm leading-[1.9]">
+                  علاقه‌مند به کار با آخرین ابزارهای <span class="text-purple-400">هوش مصنوعی توسعه‌دهندگان</span>، محیط‌های ترمینال پیشرفته مانند <span class="text-purple-400">Neovim</span> و شخصی‌سازی <span class="text-purple-400">دات‌فایل‌ها</span> (Dotfiles).
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="about-vision mb-10">
+          <div class="flex items-start gap-3">
+            <div class="about-skill-icon flex-shrink-0" style="background: rgba(16, 185, 129, 0.1); border: 1px solid rgba(16, 185, 129, 0.2);">
+              <i data-lucide="target" class="w-5 h-5 text-emerald-400"></i>
+            </div>
+            <div>
+              <h4 class="text-sm font-semibold text-white mb-2">🎯 دیدگاه من در کار</h4>
+              <p class="description-text-sm leading-[1.9]">
+                من معتقدم یک ابزار خوب، ابزاری است که در پشت صحنه کارش را بی‌نقص انجام دهد و زندگی را برای کاربر راحت‌تر کند. فرقی نمی‌کند در حال نوشتن یک سیستم اتوماسیون شرکتی باشم، یا حل کردن یک چالش پیچیده شبکه در لایه زیرساخت؛ در هر صورت هدف من ارائه یک خروجی <span class="text-emerald-400 font-medium">پایدار</span>، <span class="text-emerald-400 font-medium">بهینه</span> و <span class="text-emerald-400 font-medium">امن</span> است.
+              </p>
+            </div>
+          </div>
+        </div>
+
+
+      </div>
+    </section>
+
+    <section id="contact" class="animate-slide-in" style="animation-delay: 0.6s;">
+      <div class="glass-panel rounded-2xl p-8 md:p-12 max-w-2xl mx-auto text-center">
+        <div class="w-14 h-14 rounded-2xl bg-emerald-500/10 border border-emerald-500/20 flex items-center justify-center mx-auto mb-5">
+          <i data-lucide="mail" class="w-7 h-7 text-emerald-400"></i>
+        </div>
+        <h2 class="text-2xl font-bold tracking-tight mb-3">ارتباط با من</h2>
+        <p class="description-text mb-8">
+          برای گزارش مشکل، همکاری، پیشنهاد پروژه یا هر سوال دیگری از این مسیرها استفاده کنید.
+        </p>
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+          <a href="mailto:mahdi.chamani20@gmail.com" class="glass-card rounded-xl p-4 flex flex-col items-center gap-2 hover:border-emerald-500/30">
+            <i data-lucide="mail" class="w-5 h-5 text-gray-400"></i>
+            <span class="text-sm text-slate-300">ایمیل</span>
+          </a>
+          <a href="https://t.me/mehdi_chamani" target="_blank" class="glass-card rounded-xl p-4 flex flex-col items-center gap-2 hover:border-emerald-500/30">
+            <i data-lucide="send" class="w-5 h-5 text-gray-400"></i>
+            <span class="text-sm text-slate-300">تلگرام</span>
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="relative z-10 border-t border-white/5 py-8">
+    <div class="max-w-7xl mx-auto px-6 flex flex-col sm:flex-row items-center justify-between gap-4">
+      <p class="text-sm text-slate-400">© 2026 mehdichamani — ساخته شده با عشق و کد</p>
+
+    </div>
+  </footer>
+
+  <script>
+    const repos = [
+      {
+        name: 'HikStatus',
+        desc: 'نظارت و مانیتورینگ وضعیت سرورها و سرویس‌ها با دریافت هشدار و نمایش وضعیت لحظه‌ای.',
+        icon: 'activity',
+        lang: 'Python',
+        langColor: '#3572A5',
+        url: 'https://github.com/mehdichamani/HikStatus',
+      },
+      {
+        name: 'sshkeys',
+        desc: 'مدیریت کلیدهای SSH و تنظیمات امن انتقال فایل در قالب یک کانتینر Docker قابل حمل.',
+        icon: 'key-round',
+        lang: 'PHP',
+        langColor: '#777BB4',
+        url: 'https://github.com/mehdichamani/sshkeys',
+      },
+      {
+        name: 'CiscoTools',
+        desc: 'مجموعه ابزارها برای کار گروهی و خودکارسازی تنظیمات روی تجهیزات سیسکو با Telnet.',
+        icon: 'network',
+        lang: 'Python',
+        langColor: '#3572A5',
+        url: 'https://github.com/mehdichamani/CiscoTools',
+      },
+      {
+        name: 'myToolsDashboard',
+        desc: 'داشبورد شخصی ابزارها ساخته شده با Cloudflare Worker — دموی فعال.',
+        icon: 'layout-dashboard',
+        lang: 'JavaScript',
+        langColor: '#F7DF1E',
+        url: 'https://github.com/mehdichamani/myToolsDashboard',
+        demo: 'https://dash.ajbv.ir',
+      },
+      {
+        name: 'warden-worker',
+        desc: 'سرور سازگار با Bitwarden روی Cloudflare Workers برای مدیریت رمزهای عبور.',
+        icon: 'shield-check',
+        lang: 'Rust',
+        langColor: '#DEA584',
+        url: 'https://github.com/mehdichamani/warden-worker',
+        forked: true,
+        demo: 'https://warden-worker.mahdi-chamani20.workers.dev/#/login',
+      },
+      {
+        name: 'clip-srt',
+        desc: 'ساخت زیرنویس SRT از کلیپ‌های ویدیویی به صورت خودکار و سریع با Python.',
+        icon: 'file-text',
+        lang: 'Python',
+        langColor: '#3572A5',
+        url: 'https://github.com/mehdichamani/clip-srt',
+        demo: 'https://t.me/instazirnevisbot',
+      },
+    ];
+
+    const grid = document.getElementById('projectsGrid');
+
+    repos.forEach((repo, i) => {
+      const card = document.createElement('a');
+      card.href = repo.url;
+      card.target = '_blank';
+      card.className = 'glass-card rounded-2xl p-5 flex flex-col animate-slide-in group';
+      card.style.animationDelay = `${0.06 * i}s`;
+      card.innerHTML = `
+        <div class="flex items-start justify-between mb-4">
+          <div class="card-icon w-11 h-11 rounded-xl flex items-center justify-center" style="background: ${repo.langColor}15; border: 1px solid ${repo.langColor}30;">
+            <i data-lucide="${repo.icon}" class="w-5 h-5" style="color: ${repo.langColor};"></i>
+          </div>
+          <div class="flex items-center gap-2">
+            ${repo.forked ? '<span class="text-[10px] text-slate-300 bg-white/5 px-2 py-0.5 rounded-full border border-white/5">fork</span>' : ''}
+            <i data-lucide="arrow-up-left" class="w-4 h-4 text-slate-300 card-arrow"></i>
+          </div>
+        </div>
+        <h3 class="card-title text-sm font-medium mb-2 transition-colors leading-relaxed">${repo.name}</h3>
+        <p class="description-text-sm leading-relaxed flex-1 mb-4">${repo.desc}</p>
+        <div class="pt-3 border-t border-white/5 mt-auto">
+          <div class="flex items-center gap-1.5 mb-3">
+            <span class="w-2.5 h-2.5 rounded-full" style="background: ${repo.langColor};"></span>
+            <span class="text-[12px] text-slate-300">${repo.lang}</span>
+          </div>
+          ${repo.demo ? `<a class="demo-pill" href="${repo.demo}" target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation();"><i data-lucide="globe" class="w-3.5 h-3.5"></i><span>مشاهده دمو</span></a>` : '<span class="text-[12px] text-slate-400 py-2">سورس کد</span>'}
+        </div>
+      `;
+      grid.appendChild(card);
+    });
+
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+      anchor.addEventListener('click', function(e) {
+        e.preventDefault();
+        const target = document.querySelector(this.getAttribute('href'));
+        if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        document.querySelectorAll('.nav-link').forEach(l => l.classList.remove('active'));
+        this.classList.add('active');
+      });
+    });
+
+    window.addEventListener('scroll', () => {
+      const ids = ['hero', 'stack', 'projects', 'about', 'contact'];
+      const scrollPos = window.scrollY + 120;
+      ids.forEach(id => {
+        const section = document.getElementById(id);
+        if (section && scrollPos >= section.offsetTop && scrollPos < section.offsetTop + section.offsetHeight) {
+          document.querySelectorAll('.nav-link').forEach(l => l.classList.remove('active'));
+          const link = document.querySelector(`.nav-link[href="#${id}"]`);
+          if (link) link.classList.add('active');
+        }
+      });
+    });
+
+    function updateClock() {
+      const now = new Date();
+      document.getElementById('navClock').textContent = now.toLocaleTimeString('fa-IR', { hour: '2-digit', minute: '2-digit', hour12: false });
+    }
+    updateClock();
+    setInterval(updateClock, 1000);
+
+    lucide.createIcons();
+  </script>
+</body>
+</html>

@@ -1,0 +1,7 @@
+{
+  "name": "digital-hub-worker",
+  "private": true,
+  "scripts": {
+    "deploy": "bash ./deploy.sh"
+  }
+}
