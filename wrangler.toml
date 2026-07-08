@@ -2,5 +2,9 @@ name = "helloworld"
 main = "src/worker.js"
 compatibility_date = "2025-07-01"
 
+[assets]
+directory = "./public"
+not_found_handling = "404-page"
+
 # Replace the name above with the exact name of the worker you already created in Cloudflare.
 # This setup redeploys that existing worker instead of creating a new one.
