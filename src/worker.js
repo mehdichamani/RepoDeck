@@ -24,16 +24,22 @@ export default {
           }
 
           const reposData = await ghRes.json();
-          const formatted = reposData.map(r => ({
-            name: r.name,
-            desc: r.description || "",
-            lang: r.language || "Other",
-            url: r.html_url,
-            demo: r.homepage && r.homepage.trim() ? r.homepage.trim() : null,
-            forked: r.fork,
-            updatedAt: r.updated_at,
-            stars: r.stargazers_count
-          }));
+          const formatted = reposData.map(r => {
+            let demo = r.homepage && r.homepage.trim() ? r.homepage.trim() : null;
+            if (demo && !demo.startsWith('http://') && !demo.startsWith('https://')) {
+              demo = `https://${demo}`;
+            }
+            return {
+              name: r.name,
+              desc: r.description || "",
+              lang: r.language || "Other",
+              url: r.html_url,
+              demo: demo,
+              forked: r.fork,
+              updatedAt: r.updated_at,
+              stars: r.stargazers_count
+            };
+          });
 
           response = Response.json(formatted, {
             headers: {

@@ -498,15 +498,21 @@
           const res = await fetch('https://api.github.com/users/mehdichamani/repos?per_page=100&sort=updated');
           if (res.ok) {
             const data = await res.json();
-            repos = data.map(r => ({
-              name: r.name,
-              desc: r.description || '',
-              lang: r.language || 'Other',
-              url: r.html_url,
-              demo: r.homepage && r.homepage.trim() ? r.homepage.trim() : null,
-              forked: r.fork,
-              stars: r.stargazers_count
-            }));
+            repos = data.map(r => {
+              let demo = r.homepage && r.homepage.trim() ? r.homepage.trim() : null;
+              if (demo && !demo.startsWith('http://') && !demo.startsWith('https://')) {
+                demo = `https://${demo}`;
+              }
+              return {
+                name: r.name,
+                desc: r.description || '',
+                lang: r.language || 'Other',
+                url: r.html_url,
+                demo: demo,
+                forked: r.fork,
+                stars: r.stargazers_count
+              };
+            });
           }
         } catch (e) {
           console.error('Failed to fetch from GitHub API directly', e);
@@ -557,27 +563,47 @@
         projectsGrid.innerHTML = repos.map((repo, i) => {
           const cfg = LANG_CONFIG[repo.lang] || LANG_CONFIG.Other;
           const descText = repo.desc ? repo.desc : 'بدون توضیحات';
+          let demoUrl = repo.demo ? repo.demo.trim() : null;
+          if (demoUrl && !demoUrl.startsWith('http://') && !demoUrl.startsWith('https://')) {
+            demoUrl = 'https://' + demoUrl;
+          }
+
           return `
-            <a href="${repo.url}" target="_blank" class="glass-card rounded-2xl p-5 flex flex-col animate-slide-in group" style="animation-delay: ${0.05 * i}s;">
+            <div class="glass-card rounded-2xl p-5 flex flex-col animate-slide-in group" style="animation-delay: ${0.05 * i}s;">
               <div class="flex items-start justify-between mb-4">
                 <div class="card-icon w-11 h-11 rounded-xl flex items-center justify-center font-bold text-xs" style="background: ${cfg.color}15; border: 1px solid ${cfg.color}30; color: ${cfg.color};">
                   ${cfg.label}
                 </div>
                 <div class="flex items-center gap-2">
                   ${repo.forked ? '<span class="text-[10px] text-slate-300 bg-white/5 px-2 py-0.5 rounded-full border border-white/5">fork</span>' : ''}
-                  <i data-lucide="arrow-up-left" class="w-4 h-4 text-slate-300 card-arrow"></i>
+                  <a href="${repo.url}" target="_blank" rel="noopener noreferrer" class="p-1.5 rounded-lg bg-white/5 hover:bg-emerald-500/20 text-slate-300 hover:text-emerald-400 border border-white/5 hover:border-emerald-500/30 transition-all" title="مشاهده سورس کد در گیت‌هاب">
+                    <i data-lucide="github" class="w-4 h-4"></i>
+                  </a>
                 </div>
               </div>
-              <h3 class="card-title text-sm font-medium mb-2 transition-colors leading-relaxed text-white">${repo.name}</h3>
+              <a href="${repo.url}" target="_blank" rel="noopener noreferrer" class="group-hover:text-emerald-400 transition-colors">
+                <h3 class="card-title text-sm font-semibold mb-2 leading-relaxed text-white flex items-center justify-between">
+                  <span>${repo.name}</span>
+                  <i data-lucide="arrow-up-left" class="w-4 h-4 text-slate-300 card-arrow opacity-0 group-hover:opacity-100 transition-all"></i>
+                </h3>
+              </a>
               <p class="description-text-sm leading-relaxed flex-1 mb-4">${descText}</p>
-              <div class="pt-3 border-t border-white/5 mt-auto">
-                <div class="flex items-center gap-1.5 mb-3">
-                  <span class="w-2.5 h-2.5 rounded-full" style="background: ${cfg.color};"></span>
-                  <span class="text-[12px] text-slate-300">${repo.lang}</span>
+              <div class="pt-3 border-t border-white/5 mt-auto flex flex-col gap-2.5">
+                <div class="flex items-center justify-between text-[12px] text-slate-300">
+                  <div class="flex items-center gap-1.5">
+                    <span class="w-2.5 h-2.5 rounded-full" style="background: ${cfg.color};"></span>
+                    <span>${repo.lang}</span>
+                  </div>
+                  ${repo.stars > 0 ? `<div class="flex items-center gap-1 text-amber-400"><i data-lucide="star" class="w-3.5 h-3.5 fill-amber-400"></i><span>${toPersianDigits(repo.stars)}</span></div>` : ''}
                 </div>
-                ${repo.demo ? `<a class="demo-pill" href="${repo.demo}" target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation();"><i data-lucide="globe" class="w-3.5 h-3.5"></i><span>مشاهده دمو</span></a>` : '<span class="text-[12px] text-slate-400 py-2 inline-block">سورس کد</span>'}
+                ${demoUrl ? `
+                  <a class="demo-pill" href="${demoUrl}" target="_blank" rel="noopener noreferrer">
+                    <i data-lucide="globe" class="w-3.5 h-3.5"></i>
+                    <span>مشاهده دمو</span>
+                  </a>
+                ` : ''}
               </div>
-            </a>
+            </div>
           `;
         }).join('');
       }
