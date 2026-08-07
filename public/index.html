@@ -282,70 +282,7 @@
         <h2 class="text-lg font-semibold tracking-tight text-gray-300">استک فنی</h2>
       </div>
 
-      <div class="grid grid-cols-2 md:grid-cols-4 gap-4 max-w-4xl mx-auto">
-        <div class="lang-card" style="--accent: #3572A5;">
-          <div style="position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg, transparent, #3572A5, transparent);"></div>
-          <div class="lang-icon w-14 h-14 rounded-2xl mx-auto mb-3 flex items-center justify-center" style="background: rgba(53,114,165,0.12); border: 1px solid rgba(53,114,165,0.25);">
-            <svg width="28" height="28" viewBox="0 0 24 24" fill="none">
-              <path d="M12 2C6.48 2 2 4.02 2 6.5v11C2 19.98 6.48 22 12 22s10-2.02 10-4.5v-11C22 4.02 17.52 2 12 2z" stroke="#3572A5" stroke-width="1.5" fill="none"/>
-              <path d="M2 6.5C2 8.98 6.48 11 12 11s10-2.02 10-4.5" stroke="#3572A5" stroke-width="1.5" fill="none"/>
-              <path d="M2 12c0 2.48 4.48 4.5 10 4.5s10-2.02 10-4.5" stroke="#3572A5" stroke-width="1.5" fill="none" opacity="0.5"/>
-              <text x="12" y="17" text-anchor="middle" fill="#3572A5" font-size="5" font-weight="600" font-family="Vazirmatn">Py</text>
-            </svg>
-          </div>
-          <h3 class="text-sm font-semibold mb-0.5">Python</h3>
-          <p class="text-[12px] text-slate-300 mb-1">۴ پروژه</p>
-          <div class="lang-bar">
-            <div class="lang-bar-fill" style="width: 85%; background: linear-gradient(90deg, #3572A5, #4B8BBE);"></div>
-          </div>
-        </div>
-
-        <div class="lang-card" style="--accent: #F7DF1E;">
-          <div style="position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg, transparent, #F7DF1E, transparent);"></div>
-          <div class="lang-icon w-14 h-14 rounded-2xl mx-auto mb-3 flex items-center justify-center" style="background: rgba(247,223,30,0.08); border: 1px solid rgba(247,223,30,0.2);">
-            <svg width="28" height="28" viewBox="0 0 24 24" fill="none">
-              <rect x="3" y="3" width="18" height="18" rx="3" stroke="#F7DF1E" stroke-width="1.5" fill="none"/>
-              <text x="12" y="16" text-anchor="middle" fill="#F7DF1E" font-size="8" font-weight="700" font-family="monospace">JS</text>
-            </svg>
-          </div>
-          <h3 class="text-sm font-semibold mb-0.5">JavaScript</h3>
-          <p class="text-[12px] text-slate-300 mb-1">۱ پروژه</p>
-          <div class="lang-bar">
-            <div class="lang-bar-fill" style="width: 45%; background: linear-gradient(90deg, #F7DF1E, #F0C800);"></div>
-          </div>
-        </div>
-
-        <div class="lang-card" style="--accent: #777BB4;">
-          <div style="position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg, transparent, #777BB4, transparent);"></div>
-          <div class="lang-icon w-14 h-14 rounded-2xl mx-auto mb-3 flex items-center justify-center" style="background: rgba(119,123,180,0.1); border: 1px solid rgba(119,123,180,0.25);">
-            <svg width="28" height="28" viewBox="0 0 24 24" fill="none">
-              <ellipse cx="12" cy="13" rx="9" ry="7" stroke="#777BB4" stroke-width="1.5" fill="none"/>
-              <text x="12" y="16" text-anchor="middle" fill="#777BB4" font-size="8" font-weight="700" font-family="monospace">PHP</text>
-            </svg>
-          </div>
-          <h3 class="text-sm font-semibold mb-0.5">PHP</h3>
-          <p class="text-[12px] text-slate-300 mb-1">۱ پروژه</p>
-          <div class="lang-bar">
-            <div class="lang-bar-fill" style="width: 35%; background: linear-gradient(90deg, #777BB4, #9B9FCE);"></div>
-          </div>
-        </div>
-
-        <div class="lang-card" style="--accent: #DEA584;">
-          <div style="position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg, transparent, #DEA584, transparent);"></div>
-          <div class="lang-icon w-14 h-14 rounded-2xl mx-auto mb-3 flex items-center justify-center" style="background: rgba(222,165,132,0.1); border: 1px solid rgba(222,165,132,0.25);">
-            <svg width="28" height="28" viewBox="0 0 24 24" fill="none">
-              <circle cx="12" cy="12" r="9" stroke="#DEA584" stroke-width="1.5" fill="none"/>
-              <path d="M12 7l2.5 4.5H9.5L12 7z" fill="#DEA584" opacity="0.6"/>
-              <circle cx="12" cy="14" r="2" fill="#DEA584" opacity="0.8"/>
-            </svg>
-          </div>
-          <h3 class="text-sm font-semibold mb-0.5">Rust</h3>
-          <p class="text-[12px] text-slate-300 mb-1">۱ پروژه</p>
-          <div class="lang-bar">
-            <div class="lang-bar-fill" style="width: 30%; background: linear-gradient(90deg, #DEA584, #E8B89A);"></div>
-          </div>
-        </div>
-      </div>
+      <div class="grid grid-cols-2 md:grid-cols-4 gap-4 max-w-4xl mx-auto" id="stackGrid"></div>
     </section>
 
     <section id="projects" class="mb-20">
@@ -494,91 +431,163 @@
   </footer>
 
   <script>
-    const repos = [
-      {
-        name: 'HikStatus',
-        desc: 'نظارت و مانیتورینگ وضعیت سرورها و سرویس‌ها با دریافت هشدار و نمایش وضعیت لحظه‌ای.',
-        icon: 'activity',
-        lang: 'Python',
-        langColor: '#3572A5',
-        url: 'https://github.com/mehdichamani/HikStatus',
-      },
-      {
-        name: 'sshkeys',
-        desc: 'مدیریت کلیدهای SSH و تنظیمات امن انتقال فایل در قالب یک کانتینر Docker قابل حمل.',
-        icon: 'key-round',
-        lang: 'PHP',
-        langColor: '#777BB4',
-        url: 'https://github.com/mehdichamani/sshkeys',
-      },
-      {
-        name: 'CiscoTools',
-        desc: 'مجموعه ابزارها برای کار گروهی و خودکارسازی تنظیمات روی تجهیزات سیسکو با Telnet.',
-        icon: 'network',
-        lang: 'Python',
-        langColor: '#3572A5',
-        url: 'https://github.com/mehdichamani/CiscoTools',
-      },
-      {
-        name: 'myToolsDashboard',
-        desc: 'داشبورد شخصی ابزارها ساخته شده با Cloudflare Worker — دموی فعال.',
-        icon: 'layout-dashboard',
-        lang: 'JavaScript',
-        langColor: '#F7DF1E',
-        url: 'https://github.com/mehdichamani/myToolsDashboard',
-        demo: 'https://dash.ajbv.ir',
-      },
-      {
-        name: 'warden-worker',
-        desc: 'سرور سازگار با Bitwarden روی Cloudflare Workers برای مدیریت رمزهای عبور.',
-        icon: 'shield-check',
-        lang: 'Rust',
-        langColor: '#DEA584',
-        url: 'https://github.com/mehdichamani/warden-worker',
-        forked: true,
-        demo: 'https://warden-worker.mahdi-chamani20.workers.dev/#/login',
-      },
-      {
-        name: 'clip-srt',
-        desc: 'ساخت زیرنویس SRT از کلیپ‌های ویدیویی به صورت خودکار و سریع با Python.',
-        icon: 'file-text',
-        lang: 'Python',
-        langColor: '#3572A5',
-        url: 'https://github.com/mehdichamani/clip-srt',
-        demo: 'https://t.me/instazirnevisbot',
-      },
-    ];
+    const LANG_CONFIG = {
+      Python: { color: "#3572A5", label: "Py" },
+      JavaScript: { color: "#F7DF1E", label: "JS" },
+      TypeScript: { color: "#3178C6", label: "TS" },
+      PHP: { color: "#777BB4", label: "PHP" },
+      Rust: { color: "#DEA584", label: "Rust" },
+      Go: { color: "#00ADD8", label: "Go" },
+      Shell: { color: "#89E051", label: "Sh" },
+      HTML: { color: "#E34F26", label: "HTML" },
+      CSS: { color: "#563D7C", label: "CSS" },
+      'C++': { color: "#F34B7D", label: "C++" },
+      C: { color: "#555555", label: "C" },
+      Other: { color: "#858585", label: "Code" }
+    };
 
-    const grid = document.getElementById('projectsGrid');
+    function toPersianDigits(num) {
+      const p = ['۰','۱','۲','۳','۴','۵','۶','۷','۸','۹'];
+      return String(num).replace(/\d/g, d => p[d]);
+    }
 
-    repos.forEach((repo, i) => {
-      const card = document.createElement('a');
-      card.href = repo.url;
-      card.target = '_blank';
-      card.className = 'glass-card rounded-2xl p-5 flex flex-col animate-slide-in group';
-      card.style.animationDelay = `${0.06 * i}s`;
-      card.innerHTML = `
-        <div class="flex items-start justify-between mb-4">
-          <div class="card-icon w-11 h-11 rounded-xl flex items-center justify-center" style="background: ${repo.langColor}15; border: 1px solid ${repo.langColor}30;">
-            <i data-lucide="${repo.icon}" class="w-5 h-5" style="color: ${repo.langColor};"></i>
+    async function fetchRepos() {
+      const projectsGrid = document.getElementById('projectsGrid');
+      const stackGrid = document.getElementById('stackGrid');
+
+      if (projectsGrid) {
+        projectsGrid.innerHTML = Array(6).fill(0).map(() => `
+          <div class="glass-card rounded-2xl p-5 flex flex-col animate-pulse">
+            <div class="flex items-center justify-between mb-4">
+              <div class="w-11 h-11 rounded-xl bg-white/5"></div>
+              <div class="w-12 h-4 bg-white/5 rounded-full"></div>
+            </div>
+            <div class="h-5 bg-white/10 rounded w-2/3 mb-3"></div>
+            <div class="h-4 bg-white/5 rounded w-full mb-2"></div>
+            <div class="h-4 bg-white/5 rounded w-4/5 mb-6"></div>
+            <div class="pt-3 border-t border-white/5 mt-auto flex justify-between items-center">
+              <div class="w-16 h-3 bg-white/5 rounded"></div>
+              <div class="w-20 h-6 bg-white/5 rounded-lg"></div>
+            </div>
           </div>
-          <div class="flex items-center gap-2">
-            ${repo.forked ? '<span class="text-[10px] text-slate-300 bg-white/5 px-2 py-0.5 rounded-full border border-white/5">fork</span>' : ''}
-            <i data-lucide="arrow-up-left" class="w-4 h-4 text-slate-300 card-arrow"></i>
+        `).join('');
+      }
+
+      if (stackGrid) {
+        stackGrid.innerHTML = Array(4).fill(0).map(() => `
+          <div class="lang-card animate-pulse">
+            <div class="w-14 h-14 rounded-2xl bg-white/5 mx-auto mb-3"></div>
+            <div class="h-4 bg-white/10 rounded w-1/2 mx-auto mb-2"></div>
+            <div class="h-3 bg-white/5 rounded w-1/3 mx-auto"></div>
           </div>
-        </div>
-        <h3 class="card-title text-sm font-medium mb-2 transition-colors leading-relaxed">${repo.name}</h3>
-        <p class="description-text-sm leading-relaxed flex-1 mb-4">${repo.desc}</p>
-        <div class="pt-3 border-t border-white/5 mt-auto">
-          <div class="flex items-center gap-1.5 mb-3">
-            <span class="w-2.5 h-2.5 rounded-full" style="background: ${repo.langColor};"></span>
-            <span class="text-[12px] text-slate-300">${repo.lang}</span>
-          </div>
-          ${repo.demo ? `<a class="demo-pill" href="${repo.demo}" target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation();"><i data-lucide="globe" class="w-3.5 h-3.5"></i><span>مشاهده دمو</span></a>` : '<span class="text-[12px] text-slate-400 py-2">سورس کد</span>'}
-        </div>
-      `;
-      grid.appendChild(card);
-    });
+        `).join('');
+      }
+
+      let repos = [];
+      try {
+        const res = await fetch('/api/repos');
+        if (res.ok) {
+          repos = await res.json();
+        }
+      } catch (e) {
+        console.warn('Worker endpoint unavailable, trying direct GitHub API fallback...', e);
+      }
+
+      if (!repos || repos.length === 0) {
+        try {
+          const res = await fetch('https://api.github.com/users/mehdichamani/repos?per_page=100&sort=updated');
+          if (res.ok) {
+            const data = await res.json();
+            repos = data.map(r => ({
+              name: r.name,
+              desc: r.description || '',
+              lang: r.language || 'Other',
+              url: r.html_url,
+              demo: r.homepage && r.homepage.trim() ? r.homepage.trim() : null,
+              forked: r.fork,
+              stars: r.stargazers_count
+            }));
+          }
+        } catch (e) {
+          console.error('Failed to fetch from GitHub API directly', e);
+        }
+      }
+
+      renderUI(repos);
+    }
+
+    function renderUI(repos) {
+      const projectsGrid = document.getElementById('projectsGrid');
+      const stackGrid = document.getElementById('stackGrid');
+
+      if (!repos || repos.length === 0) {
+        if (projectsGrid) projectsGrid.innerHTML = '<p class="text-center text-slate-400 col-span-full py-10">پروژه‌ای دریافت نشد.</p>';
+        return;
+      }
+
+      const langCounts = {};
+      repos.forEach(r => {
+        const lang = r.lang || 'Other';
+        langCounts[lang] = (langCounts[lang] || 0) + 1;
+      });
+
+      const sortedLangs = Object.entries(langCounts).sort((a, b) => b[1] - a[1]);
+
+      if (stackGrid) {
+        stackGrid.innerHTML = sortedLangs.slice(0, 4).map(([lang, count]) => {
+          const cfg = LANG_CONFIG[lang] || LANG_CONFIG.Other;
+          const pct = Math.round((count / repos.length) * 100) || 10;
+          return `
+            <div class="lang-card" style="--accent: ${cfg.color};">
+              <div style="position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg, transparent, ${cfg.color}, transparent);"></div>
+              <div class="lang-icon w-14 h-14 rounded-2xl mx-auto mb-3 flex items-center justify-center" style="background: ${cfg.color}18; border: 1px solid ${cfg.color}35;">
+                <span class="font-bold text-sm" style="color: ${cfg.color};">${cfg.label}</span>
+              </div>
+              <h3 class="text-sm font-semibold mb-0.5">${lang}</h3>
+              <p class="text-[12px] text-slate-300 mb-1">${toPersianDigits(count)} پروژه</p>
+              <div class="lang-bar">
+                <div class="lang-bar-fill" style="width: ${Math.max(pct, 20)}%; background: linear-gradient(90deg, ${cfg.color}, ${cfg.color}dd);"></div>
+              </div>
+            </div>
+          `;
+        }).join('');
+      }
+
+      if (projectsGrid) {
+        projectsGrid.innerHTML = repos.map((repo, i) => {
+          const cfg = LANG_CONFIG[repo.lang] || LANG_CONFIG.Other;
+          const descText = repo.desc ? repo.desc : 'بدون توضیحات';
+          return `
+            <a href="${repo.url}" target="_blank" class="glass-card rounded-2xl p-5 flex flex-col animate-slide-in group" style="animation-delay: ${0.05 * i}s;">
+              <div class="flex items-start justify-between mb-4">
+                <div class="card-icon w-11 h-11 rounded-xl flex items-center justify-center font-bold text-xs" style="background: ${cfg.color}15; border: 1px solid ${cfg.color}30; color: ${cfg.color};">
+                  ${cfg.label}
+                </div>
+                <div class="flex items-center gap-2">
+                  ${repo.forked ? '<span class="text-[10px] text-slate-300 bg-white/5 px-2 py-0.5 rounded-full border border-white/5">fork</span>' : ''}
+                  <i data-lucide="arrow-up-left" class="w-4 h-4 text-slate-300 card-arrow"></i>
+                </div>
+              </div>
+              <h3 class="card-title text-sm font-medium mb-2 transition-colors leading-relaxed text-white">${repo.name}</h3>
+              <p class="description-text-sm leading-relaxed flex-1 mb-4">${descText}</p>
+              <div class="pt-3 border-t border-white/5 mt-auto">
+                <div class="flex items-center gap-1.5 mb-3">
+                  <span class="w-2.5 h-2.5 rounded-full" style="background: ${cfg.color};"></span>
+                  <span class="text-[12px] text-slate-300">${repo.lang}</span>
+                </div>
+                ${repo.demo ? `<a class="demo-pill" href="${repo.demo}" target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation();"><i data-lucide="globe" class="w-3.5 h-3.5"></i><span>مشاهده دمو</span></a>` : '<span class="text-[12px] text-slate-400 py-2 inline-block">سورس کد</span>'}
+              </div>
+            </a>
+          `;
+        }).join('');
+      }
+
+      if (window.lucide) {
+        lucide.createIcons();
+      }
+    }
+
+    document.addEventListener('DOMContentLoaded', fetchRepos);
 
     document.querySelectorAll('a[href^="#"]').forEach(anchor => {
       anchor.addEventListener('click', function(e) {
@@ -605,12 +614,14 @@
 
     function updateClock() {
       const now = new Date();
-      document.getElementById('navClock').textContent = now.toLocaleTimeString('fa-IR', { hour: '2-digit', minute: '2-digit', hour12: false });
+      const el = document.getElementById('navClock');
+      if (el) {
+        el.textContent = now.toLocaleTimeString('fa-IR', { hour: '2-digit', minute: '2-digit', hour12: false });
+      }
     }
     updateClock();
     setInterval(updateClock, 1000);
-
-    lucide.createIcons();
   </script>
 </body>
 </html>
+
