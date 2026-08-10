@@ -36,6 +36,7 @@ To allow GitHub Actions (and Wrangler) to deploy to your Cloudflare account, you
 
 Add your Cloudflare API Token to your GitHub repository secrets so GitHub Actions can authenticate with Cloudflare.
 
+### Option A: Using the GitHub Web Interface
 1. Navigate to your repository on GitHub.
 2. Go to **Settings** → **Secrets and variables** → **Actions**.
 3. Click **New repository secret**.
@@ -43,6 +44,17 @@ Add your Cloudflare API Token to your GitHub repository secrets so GitHub Action
    - **Name**: `CLOUDFLARE_API_TOKEN`
    - **Secret**: *(Paste the API token generated in Step 1)*
 5. Click **Add secret**.
+
+### Option B: Using GitHub CLI (`gh`)
+If you have the [GitHub CLI](https://cli.github.com/) installed and authenticated:
+
+```bash
+# Pass token directly via command line
+gh secret set CLOUDFLARE_API_TOKEN --body "YOUR_CLOUDFLARE_API_TOKEN"
+
+# Or set interactively (prompts for secret value securely)
+gh secret set CLOUDFLARE_API_TOKEN
+```
 
 ---
 
