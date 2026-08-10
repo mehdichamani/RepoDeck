@@ -3,7 +3,7 @@ export default {
     const url = new URL(request.url);
 
     if (url.pathname === "/health") {
-      return Response.json({ ok: true, service: "digital-hub-worker" });
+      return Response.json({ ok: true, service: "repodeck-worker" });
     }
 
     if (url.pathname === "/api/repos") {
@@ -15,7 +15,7 @@ export default {
         try {
           const ghRes = await fetch("https://api.github.com/users/mehdichamani/repos?per_page=100&sort=updated", {
             headers: {
-              "User-Agent": "DigitalHub-Cloudflare-Worker"
+              "User-Agent": "RepoDeck-Cloudflare-Worker"
             }
           });
 
