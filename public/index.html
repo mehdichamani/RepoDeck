@@ -6,8 +6,23 @@
   <meta name="color-scheme" content="dark">
   <meta name="theme-color" content="#070b10">
   <title>مهدی چمنی — RepoDeck</title>
+  <meta name="description" content="پاتوق دیجیتال مهدی چمنی — مجموعه‌ای از ابزارها و پروژه‌های متن‌باز: مدیریت سرور و شبکه، ابزارهای توسعه و پردازش مدیا.">
+  <link rel="canonical" href="https://repodeck.mahdi-chamani20.workers.dev/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="مهدی چمنی — RepoDeck">
+  <meta property="og:description" content="مجموعه‌ای از ابزارها و پروژه‌های متن‌باز من؛ از مدیریت سرور و شبکه تا ابزارهای توسعه و پردازش مدیا.">
+  <meta property="og:url" content="https://repodeck.mahdi-chamani20.workers.dev/">
+  <meta property="og:image" content="https://repodeck.mahdi-chamani20.workers.dev/favicon.svg">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="مهدی چمنی — RepoDeck">
+  <meta name="twitter:description" content="مجموعه‌ای از ابزارها و پروژه‌های متن‌باز من؛ از مدیریت سرور و شبکه تا ابزارهای توسعه و پردازش مدیا.">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preconnect" href="https://cdn.tailwindcss.com">
+  <link rel="preconnect" href="https://unpkg.com">
   <script src="https://cdn.tailwindcss.com"></script>
-  <script src="https://unpkg.com/lucide@latest"></script>
+  <script src="https://unpkg.com/lucide@1.96.0/dist/umd/lucide.min.js"></script>
   <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
   <script>
     tailwind.config = {
@@ -224,6 +239,13 @@
       background-size: 60px 60px;
     }
 
+    :focus-visible { outline: 2px solid #10B981; outline-offset: 2px; border-radius: 6px; }
+    .mobile-menu-link { display: block; padding: 0.6rem 1rem; border-radius: 0.5rem; color: #9CA3AF; font-size: 0.875rem; transition: all 0.25s ease; }
+    .mobile-menu-link:hover { background: rgba(255,255,255,0.05); color: #fff; }
+    .mobile-menu-link.active { color: #10B981; background: rgba(16,185,129,0.1); }
+    select.filter-select { background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.1); border-radius: 0.75rem; padding: 0.5rem 0.75rem; font-size: 0.85rem; color: #E2E8F0; font-family: inherit; }
+    select.filter-select option { background: #0c141c; }
+
     ::-webkit-scrollbar { width: 6px; }
     ::-webkit-scrollbar-track { background: transparent; }
     ::-webkit-scrollbar-thumb { background: rgba(255,255,255,0.1); border-radius: 3px; }
@@ -256,7 +278,17 @@
             <span class="clock-dot w-1.5 h-1.5 rounded-full bg-emerald-400 inline-block"></span>
             <span id="navClock">--:--</span>
           </div>
+          <button id="menuBtn" type="button" class="md:hidden p-2 rounded-lg bg-white/5 border border-white/10 text-slate-200 hover:bg-emerald-500/20 hover:text-emerald-400 transition-all" aria-label="باز کردن منو" aria-expanded="false" aria-controls="mobileMenu">
+            <i data-lucide="menu" class="w-5 h-5 pointer-events-none"></i>
+          </button>
         </div>
+      </div>
+      <div id="mobileMenu" class="glass-panel rounded-2xl px-3 py-3 mt-2 hidden md:hidden">
+        <a href="#hero" class="mobile-menu-link active">خانه</a>
+        <a href="#stack" class="mobile-menu-link">استک</a>
+        <a href="#projects" class="mobile-menu-link">پروژه‌ها</a>
+        <a href="#about" class="mobile-menu-link">درباره</a>
+        <a href="#contact" class="mobile-menu-link">تماس</a>
       </div>
     </div>
   </nav>
@@ -274,6 +306,17 @@
       <p class="description-text text-lg md:text-xl max-w-2xl mx-auto">
         اینجا مجموعه‌ای از ابزارها و پروژه‌های متن‌باز منه. از مدیریت سرور و شبکه گرفته تا ابزارهای توسعه و پردازش مدیا.
       </p>
+      <div class="flex flex-wrap items-center justify-center gap-3 mt-8">
+        <a href="#projects" class="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-emerald-500/90 hover:bg-emerald-500 text-white text-sm font-semibold transition-all hover:-translate-y-0.5 shadow-lg shadow-emerald-500/20">
+          <i data-lucide="folder-git-2" class="w-4 h-4"></i>
+          مشاهده پروژه‌ها
+        </a>
+        <a href="https://github.com/mehdichamani" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-white/[0.04] border border-white/10 hover:border-emerald-500/40 hover:text-emerald-400 text-slate-200 text-sm font-semibold transition-all hover:-translate-y-0.5">
+          <i data-lucide="github" class="w-4 h-4"></i>
+          گیت‌هاب من
+          <i data-lucide="external-link" class="w-3.5 h-3.5 opacity-70"></i>
+        </a>
+      </div>
     </section>
 
     <section id="stack" class="mb-20 animate-slide-in" style="animation-delay: 0.3s;">
@@ -300,6 +343,23 @@
           مشاهده در گیت‌هاب
           <i data-lucide="external-link" class="w-3.5 h-3.5"></i>
         </a>
+      </div>
+      <div class="flex flex-col sm:flex-row flex-wrap items-stretch sm:items-center gap-3 mb-6">
+        <label class="sr-only" for="projectSearch">جست‌وجو در پروژه‌ها</label>
+        <div class="relative flex-1 min-w-[220px]">
+          <i data-lucide="search" class="w-4 h-4 absolute top-1/2 -translate-y-1/2 right-3 text-slate-400 pointer-events-none"></i>
+          <input id="projectSearch" type="search" placeholder="جست‌وجو در پروژه‌ها…" autocomplete="off"
+            class="w-full bg-white/[0.04] border border-white/10 rounded-xl py-2.5 pr-10 pl-3 text-sm text-slate-100 placeholder:text-slate-500 focus:border-emerald-500/50 focus:outline-none transition-colors">
+        </div>
+        <label class="sr-only" for="langFilter">فیلتر بر اساس زبان</label>
+        <select id="langFilter" class="filter-select" aria-label="فیلتر بر اساس زبان">
+          <option value="">همه زبان‌ها</option>
+        </select>
+        <label for="hideForks" class="inline-flex items-center gap-2 text-sm text-slate-300 bg-white/[0.04] border border-white/10 rounded-xl px-3.5 py-2.5 cursor-pointer hover:border-emerald-500/40 transition-colors select-none">
+          <input id="hideForks" type="checkbox" class="accent-emerald-500 w-4 h-4 cursor-pointer">
+          پنهان‌کردن Forkها
+        </label>
+        <span id="projectCount" class="text-xs text-slate-400 sm:mr-auto" role="status"></span>
       </div>
       <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4" id="projectsGrid"></div>
     </section>
@@ -451,6 +511,102 @@
       return String(num).replace(/\d/g, d => p[d]);
     }
 
+    function escapeHtml(str) {
+      return String(str ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+    }
+
+    function timeAgoFa(iso) {
+      if (!iso) return '';
+      const diff = Date.now() - new Date(iso).getTime();
+      if (isNaN(diff)) return '';
+      const sec = Math.floor(diff / 1000);
+      if (sec < 60) return 'همین الان';
+      const min = Math.floor(sec / 60);
+      if (min < 60) return toPersianDigits(min) + ' دقیقه پیش';
+      const hr = Math.floor(min / 60);
+      if (hr < 24) return toPersianDigits(hr) + ' ساعت پیش';
+      const day = Math.floor(hr / 24);
+      if (day === 1) return '۱ روز پیش';
+      if (day < 30) return toPersianDigits(day) + ' روز پیش';
+      const month = Math.floor(day / 30);
+      if (month < 12) return toPersianDigits(month) + ' ماه پیش';
+      return toPersianDigits(Math.floor(month / 12)) + ' سال پیش';
+    }
+
+    let allRepos = [];
+
+    function getFilteredRepos() {
+      const q = (document.getElementById('projectSearch')?.value || '').trim().toLowerCase();
+      const lang = document.getElementById('langFilter')?.value || '';
+      const hideForks = document.getElementById('hideForks')?.checked || false;
+      return allRepos.filter(r => {
+        if (hideForks && r.forked) return false;
+        if (lang && (r.lang || 'Other') !== lang) return false;
+        if (q && !(`${r.name} ${r.desc || ''}`.toLowerCase().includes(q))) return false;
+        return true;
+      });
+    }
+
+    function renderProjects() {
+      const projectsGrid = document.getElementById('projectsGrid');
+      const countEl = document.getElementById('projectCount');
+      if (!projectsGrid) return;
+      const repos = getFilteredRepos();
+      if (countEl) countEl.textContent = repos.length ? `${toPersianDigits(repos.length)} پروژه از ${toPersianDigits(allRepos.length)}` : '';
+      if (!repos.length) {
+        projectsGrid.innerHTML = '<p class="text-center text-slate-400 col-span-full py-10">پروژه‌ای با این فیلتر پیدا نشد.</p>';
+        return;
+      }
+      projectsGrid.innerHTML = repos.map((repo, i) => {
+        const cfg = LANG_CONFIG[repo.lang] || LANG_CONFIG.Other;
+        const descText = repo.desc ? repo.desc : 'بدون توضیحات';
+        let demoUrl = repo.demo ? repo.demo.trim() : null;
+        if (demoUrl && !demoUrl.startsWith('http://') && !demoUrl.startsWith('https://')) demoUrl = 'https://' + demoUrl;
+        const ago = timeAgoFa(repo.updatedAt);
+        return `
+            <div class="glass-card rounded-2xl p-5 flex flex-col animate-slide-in group" style="animation-delay: ${0.05 * i}s;">
+              <div class="flex items-start justify-between mb-4">
+                <div class="card-icon w-11 h-11 rounded-xl flex items-center justify-center font-bold text-xs" style="background: ${cfg.color}15; border: 1px solid ${cfg.color}30; color: ${cfg.color};">
+                  ${cfg.label}
+                </div>
+                <div class="flex items-center gap-2">
+                  ${repo.forked ? '<span class="text-[10px] text-slate-300 bg-white/5 px-2 py-0.5 rounded-full border border-white/5">fork</span>' : ''}
+                  <a href="${escapeHtml(repo.url)}" target="_blank" rel="noopener noreferrer" aria-label="مشاهده سورس کد ${escapeHtml(repo.name)} در گیت‌هاب" class="p-1.5 rounded-lg bg-white/5 hover:bg-emerald-500/20 text-slate-300 hover:text-emerald-400 border border-white/5 hover:border-emerald-500/30 transition-all" title="مشاهده سورس کد در گیت‌هاب">
+                    <i data-lucide="github" class="w-4 h-4"></i>
+                  </a>
+                </div>
+              </div>
+              <a href="${escapeHtml(repo.url)}" target="_blank" rel="noopener noreferrer" aria-label="مشاهده پروژه ${escapeHtml(repo.name)} در گیت‌هاب" class="group-hover:text-emerald-400 transition-colors">
+                <h3 class="card-title text-sm font-semibold mb-2 leading-relaxed text-white flex items-center justify-between">
+                  <span>${escapeHtml(repo.name)}</span>
+                  <i data-lucide="arrow-up-left" class="w-4 h-4 text-slate-300 card-arrow opacity-0 group-hover:opacity-100 transition-all"></i>
+                </h3>
+              </a>
+              <p class="description-text-sm leading-relaxed flex-1 mb-4">${escapeHtml(descText)}</p>
+              <div class="pt-3 border-t border-white/5 mt-auto flex flex-col gap-2.5">
+                <div class="flex items-center justify-between text-[12px] text-slate-300">
+                  <div class="flex items-center gap-1.5">
+                    <span class="w-2.5 h-2.5 rounded-full" style="background: ${cfg.color};"></span>
+                    <span>${escapeHtml(repo.lang || 'Other')}</span>
+                  </div>
+                  <span class="flex items-center gap-2">
+                    ${ago ? `<span class="text-slate-400">${ago}</span>` : ''}
+                    ${repo.stars > 0 ? `<span class="flex items-center gap-1 text-amber-400"><i data-lucide="star" class="w-3.5 h-3.5 fill-amber-400"></i><span>${toPersianDigits(repo.stars)}</span></span>` : ''}
+                  </span>
+                </div>
+                ${demoUrl ? `
+                  <a class="demo-pill" href="${escapeHtml(demoUrl)}" target="_blank" rel="noopener noreferrer" aria-label="مشاهده دمو ${escapeHtml(repo.name)}">
+                    <i data-lucide="globe" class="w-3.5 h-3.5"></i>
+                    <span>مشاهده دمو</span>
+                  </a>
+                ` : ''}
+              </div>
+            </div>
+          `;
+      }).join('');
+      if (window.lucide) lucide.createIcons();
+    }
+
     async function fetchRepos() {
       const projectsGrid = document.getElementById('projectsGrid');
       const stackGrid = document.getElementById('stackGrid');
@@ -510,6 +666,7 @@
                 url: r.html_url,
                 demo: demo,
                 forked: r.fork,
+                updatedAt: r.updated_at,
                 stars: r.stargazers_count
               };
             });
@@ -544,12 +701,12 @@
           const cfg = LANG_CONFIG[lang] || LANG_CONFIG.Other;
           const pct = Math.round((count / repos.length) * 100) || 10;
           return `
-            <div class="lang-card" style="--accent: ${cfg.color};">
+            <div class="lang-card cursor-pointer" data-lang="${escapeHtml(lang)}" title="مشاهده پروژه‌های ${escapeHtml(lang)}" style="--accent: ${cfg.color};">
               <div style="position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg, transparent, ${cfg.color}, transparent);"></div>
               <div class="lang-icon w-14 h-14 rounded-2xl mx-auto mb-3 flex items-center justify-center" style="background: ${cfg.color}18; border: 1px solid ${cfg.color}35;">
                 <span class="font-bold text-sm" style="color: ${cfg.color};">${cfg.label}</span>
               </div>
-              <h3 class="text-sm font-semibold mb-0.5">${lang}</h3>
+              <h3 class="text-sm font-semibold mb-0.5">${escapeHtml(lang)}</h3>
               <p class="text-[12px] text-slate-300 mb-1">${toPersianDigits(count)} پروژه</p>
               <div class="lang-bar">
                 <div class="lang-bar-fill" style="width: ${Math.max(pct, 20)}%; background: linear-gradient(90deg, ${cfg.color}, ${cfg.color}dd);"></div>
@@ -559,55 +716,17 @@
         }).join('');
       }
 
-      if (projectsGrid) {
-        projectsGrid.innerHTML = repos.map((repo, i) => {
-          const cfg = LANG_CONFIG[repo.lang] || LANG_CONFIG.Other;
-          const descText = repo.desc ? repo.desc : 'بدون توضیحات';
-          let demoUrl = repo.demo ? repo.demo.trim() : null;
-          if (demoUrl && !demoUrl.startsWith('http://') && !demoUrl.startsWith('https://')) {
-            demoUrl = 'https://' + demoUrl;
-          }
+      allRepos = repos;
 
-          return `
-            <div class="glass-card rounded-2xl p-5 flex flex-col animate-slide-in group" style="animation-delay: ${0.05 * i}s;">
-              <div class="flex items-start justify-between mb-4">
-                <div class="card-icon w-11 h-11 rounded-xl flex items-center justify-center font-bold text-xs" style="background: ${cfg.color}15; border: 1px solid ${cfg.color}30; color: ${cfg.color};">
-                  ${cfg.label}
-                </div>
-                <div class="flex items-center gap-2">
-                  ${repo.forked ? '<span class="text-[10px] text-slate-300 bg-white/5 px-2 py-0.5 rounded-full border border-white/5">fork</span>' : ''}
-                  <a href="${repo.url}" target="_blank" rel="noopener noreferrer" class="p-1.5 rounded-lg bg-white/5 hover:bg-emerald-500/20 text-slate-300 hover:text-emerald-400 border border-white/5 hover:border-emerald-500/30 transition-all" title="مشاهده سورس کد در گیت‌هاب">
-                    <i data-lucide="github" class="w-4 h-4"></i>
-                  </a>
-                </div>
-              </div>
-              <a href="${repo.url}" target="_blank" rel="noopener noreferrer" class="group-hover:text-emerald-400 transition-colors">
-                <h3 class="card-title text-sm font-semibold mb-2 leading-relaxed text-white flex items-center justify-between">
-                  <span>${repo.name}</span>
-                  <i data-lucide="arrow-up-left" class="w-4 h-4 text-slate-300 card-arrow opacity-0 group-hover:opacity-100 transition-all"></i>
-                </h3>
-              </a>
-              <p class="description-text-sm leading-relaxed flex-1 mb-4">${descText}</p>
-              <div class="pt-3 border-t border-white/5 mt-auto flex flex-col gap-2.5">
-                <div class="flex items-center justify-between text-[12px] text-slate-300">
-                  <div class="flex items-center gap-1.5">
-                    <span class="w-2.5 h-2.5 rounded-full" style="background: ${cfg.color};"></span>
-                    <span>${repo.lang}</span>
-                  </div>
-                  ${repo.stars > 0 ? `<div class="flex items-center gap-1 text-amber-400"><i data-lucide="star" class="w-3.5 h-3.5 fill-amber-400"></i><span>${toPersianDigits(repo.stars)}</span></div>` : ''}
-                </div>
-                ${demoUrl ? `
-                  <a class="demo-pill" href="${demoUrl}" target="_blank" rel="noopener noreferrer">
-                    <i data-lucide="globe" class="w-3.5 h-3.5"></i>
-                    <span>مشاهده دمو</span>
-                  </a>
-                ` : ''}
-              </div>
-            </div>
-          `;
-        }).join('');
+      const langFilter = document.getElementById('langFilter');
+      if (langFilter) {
+        const current = langFilter.value;
+        langFilter.innerHTML = '<option value="">همه زبان‌ها</option>' + sortedLangs.map(([lang]) =>
+          `<option value="${escapeHtml(lang)}">${escapeHtml(lang)}</option>`).join('');
+        if (sortedLangs.some(([lang]) => lang === current)) langFilter.value = current;
       }
 
+      renderProjects();
       if (window.lucide) {
         lucide.createIcons();
       }
@@ -615,13 +734,43 @@
 
     document.addEventListener('DOMContentLoaded', fetchRepos);
 
+    // Mobile menu
+    const menuBtn = document.getElementById('menuBtn');
+    const mobileMenu = document.getElementById('mobileMenu');
+    function setMenuOpen(open) {
+      if (!mobileMenu || !menuBtn) return;
+      mobileMenu.classList.toggle('hidden', !open);
+      menuBtn.setAttribute('aria-expanded', String(open));
+      menuBtn.setAttribute('aria-label', open ? 'بستن منو' : 'باز کردن منو');
+      menuBtn.innerHTML = `<i data-lucide="${open ? 'x' : 'menu'}" class="w-5 h-5 pointer-events-none"></i>`;
+      if (window.lucide) lucide.createIcons();
+    }
+    menuBtn?.addEventListener('click', () => setMenuOpen(mobileMenu.classList.contains('hidden')));
+
+    // Project filters
+    document.getElementById('projectSearch')?.addEventListener('input', renderProjects);
+    document.getElementById('langFilter')?.addEventListener('change', renderProjects);
+    document.getElementById('hideForks')?.addEventListener('change', renderProjects);
+
+    // Stack cards filter projects and jump to them
+    document.getElementById('stackGrid')?.addEventListener('click', e => {
+      const card = e.target.closest('[data-lang]');
+      if (!card) return;
+      const sel = document.getElementById('langFilter');
+      if (sel) sel.value = card.dataset.lang;
+      renderProjects();
+      document.getElementById('projects')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    });
+
     document.querySelectorAll('a[href^="#"]').forEach(anchor => {
       anchor.addEventListener('click', function(e) {
         e.preventDefault();
-        const target = document.querySelector(this.getAttribute('href'));
+        const href = this.getAttribute('href');
+        const target = document.querySelector(href);
         if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
-        document.querySelectorAll('.nav-link').forEach(l => l.classList.remove('active'));
-        this.classList.add('active');
+        document.querySelectorAll('.nav-link, .mobile-menu-link').forEach(l =>
+          l.classList.toggle('active', l.getAttribute('href') === href));
+        setMenuOpen(false);
       });
     });
 
@@ -631,9 +780,8 @@
       ids.forEach(id => {
         const section = document.getElementById(id);
         if (section && scrollPos >= section.offsetTop && scrollPos < section.offsetTop + section.offsetHeight) {
-          document.querySelectorAll('.nav-link').forEach(l => l.classList.remove('active'));
-          const link = document.querySelector(`.nav-link[href="#${id}"]`);
-          if (link) link.classList.add('active');
+          document.querySelectorAll('.nav-link, .mobile-menu-link').forEach(l =>
+            l.classList.toggle('active', l.getAttribute('href') === `#${id}`));
         }
       });
     });
@@ -646,7 +794,7 @@
       }
     }
     updateClock();
-    setInterval(updateClock, 1000);
+    setInterval(updateClock, 10000);
   </script>
 </body>
 </html>

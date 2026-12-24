@@ -1,4 +1,9 @@
 {
   "name": "repodeck",
-  "private": true
+  "private": true,
+  "scripts": {
+    "dev": "npx -y wrangler dev",
+    "preview": "npx -y wrangler dev --port 8787",
+    "deploy": "npx -y wrangler deploy"
+  }
 }

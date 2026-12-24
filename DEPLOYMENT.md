@@ -60,7 +60,7 @@ gh secret set CLOUDFLARE_API_TOKEN
 
 ## ⚙️ Step 3: Project Configuration (`wrangler.toml`)
 
-Ensure your [`wrangler.toml`](file:///home/unreal/docker/digital-hub/wrangler.toml) configuration file in the project root is properly configured:
+Ensure your [`wrangler.toml`](wrangler.toml) configuration file in the project root is properly configured:
 
 ```toml
 name = "repodeck"
@@ -82,7 +82,7 @@ not_found_handling = "404-page"
 
 ## 🚀 Step 4: Setup GitHub Actions Workflow
 
-Create or verify the GitHub Actions workflow file at [`.github/workflows/deploy.yml`](file:///home/unreal/docker/digital-hub/.github/workflows/deploy.yml):
+Create or verify the GitHub Actions workflow file at [`.github/workflows/deploy.yml`](.github/workflows/deploy.yml):
 
 ```yaml
 name: Deploy to Cloudflare Workers

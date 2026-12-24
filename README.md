@@ -51,7 +51,7 @@
 <summary><b>🚀 چطور پروژه‌ام رو روی RepoDeck مستقر کنم؟</b></summary>
 <br>
 
-برای راهنمایی دقیق گام‌به‌گام و مستندات deployment، می‌توانید فایل [DEPLOYMENT.md](file:///home/unreal/docker/digital-hub/DEPLOYMENT.md) را مطالعه کنید.
+برای راهنمایی دقیق گام‌به‌گام و مستندات deployment، می‌توانید فایل [DEPLOYMENT.md](DEPLOYMENT.md) را مطالعه کنید.
 </details>
 
 ---
@@ -69,7 +69,7 @@
 
 ## 📖 راهنمای راه‌اندازی و مستندات
 
-- 🚀 [راهنمای کامل استقرار و دیپلوی (DEPLOYMENT.md)](file:///home/unreal/docker/digital-hub/DEPLOYMENT.md)
+- 🚀 [راهنمای کامل استقرار و دیپلوی (DEPLOYMENT.md)](DEPLOYMENT.md)
 
 ---
 
